@@ -1035,119 +1035,8 @@
 .star-tooltip .tooltip-description { overflow-wrap: break-word; }
 
 
-/* Orbital Fragment v7: tarjeta táctil única en vertical y horizontal. */
-@media (pointer: coarse), (hover: none) and (max-width: 700px) {
-    #mobile-card {
-        box-sizing: border-box !important;
-        border: 0 !important;
-        border-top: 1px solid color-mix(in srgb, var(--star-color, #9be7ff) 55%, transparent) !important;
-        border-bottom: 1px solid color-mix(in srgb, var(--star-color, #9be7ff) 35%, transparent) !important;
-        border-radius: 0 !important;
-        clip-path: polygon(0 0, 92% 0, 100% 15%, 100% 90%, 94% 100%, 0 100%);
-        background: linear-gradient(135deg, color-mix(in srgb, var(--star-color, #9be7ff) 9%, #0c1c2d), rgba(3,8,17,.97)) !important;
-    }
-    #mobile-card .mobile-card-content { position: relative; }
-    #mobile-card .star-tooltip { isolation: auto !important; }
-    #mobile-card .star-tooltip::after {
-        top: -35px !important; right: -28px !important;
-        width: 104px !important; height: 104px !important;
-        z-index: 0 !important; opacity: .65 !important;
-    }
-    #mobile-card .tooltip-index,
-    #mobile-card .tooltip-title,
-    #mobile-card .tooltip-description,
-    #mobile-card .mobile-card-hint { position: relative; z-index: 1; }
-    #mobile-card .tooltip-index {
-        padding: 20px 20px 0 !important;
-        font-size: 9px !important; line-height: 1.4 !important;
-    }
-    #mobile-card .tooltip-title {
-        padding: 0 20px !important; margin: 9px 0 0 !important;
-        font-size: 23px !important; line-height: 1.15 !important;
-    }
-    #mobile-card .tooltip-description {
-        display: block !important; padding: 0 20px !important;
-        margin: 10px 0 0 !important; font-size: 13px !important;
-        line-height: 1.55 !important; overflow-wrap: anywhere;
-    }
-    #mobile-card .mobile-card-hint {
-        padding: 13px 20px 17px !important;
-        color: #91a5c2; font-size: 9px; line-height: 1.4;
-    }
-}
-@media (pointer: coarse) and (orientation: portrait), (hover: none) and (max-width: 700px) and (orientation: portrait) {
-    #mobile-card {
-        left: calc(16px + var(--safe-left)); right: calc(16px + var(--safe-right));
-        bottom: calc(18px + var(--safe-bottom));
-        max-width: 420px;
-        max-height: calc(100dvh - 36px - var(--safe-top) - var(--safe-bottom));
-    }
-}
-@media (pointer: coarse) and (orientation: landscape), (hover: none) and (max-width: 700px) and (orientation: landscape) {
-    #mobile-card {
-        top: calc(10px + var(--safe-top)); bottom: calc(10px + var(--safe-bottom));
-        left: 50%; right: auto;
-        width: min(460px, calc(100vw - 28px - var(--safe-left) - var(--safe-right)));
-        max-width: none; max-height: calc(100dvh - 20px - var(--safe-top) - var(--safe-bottom));
-        transform: translate(-50%, 12px);
-    }
-    #mobile-card.is-open { transform: translate(-50%, 0); }
-}
-@media (prefers-reduced-motion: reduce) { #mobile-card { transition: none !important; } }
 
 
-/* Orbital Fragment v7 — flujo interno común y orientación responsiva.
-   La tarjeta exterior es fija; su clon interior NO debe heredar
-   los desplazamientos top/left/right/bottom de los tooltips de escritorio. */
-@media (pointer: coarse), (hover: none) and (max-width: 700px) {
-    #mobile-card .mobile-card-content { position: relative !important; inset: auto !important; width: 100%; }
-    #mobile-card .star-tooltip {
-        position: relative !important;
-        inset: auto !important;
-        top: auto !important; right: auto !important; bottom: auto !important; left: auto !important;
-        display: block !important;
-        box-sizing: border-box !important;
-        width: 100% !important;
-        height: auto !important;
-        min-height: 0 !important;
-        max-height: none !important;
-        margin: 0 !important;
-        padding: 0 !important;
-        transform: none !important;
-        clip-path: none !important;
-        overflow: hidden !important;
-    }
-    #mobile-card .tooltip-index {
-        display: block !important;
-        position: relative !important;
-        color: var(--star-color, #9be7ff) !important;
-        visibility: visible !important;
-        opacity: 1 !important;
-        min-height: 1.4em;
-    }
-    #mobile-card .tooltip-title,
-    #mobile-card .tooltip-description { visibility: visible !important; opacity: 1 !important; }
-}
-@media (pointer: coarse) and (orientation: landscape), (hover: none) and (max-width: 700px) and (orientation: landscape) {
-    #mobile-card {
-        top: auto !important;
-        bottom: calc(14px + var(--safe-bottom)) !important;
-        height: auto !important;
-        min-height: 0 !important;
-        max-height: calc(100dvh - 28px - var(--safe-top) - var(--safe-bottom)) !important;
-    }
-}
-
-
-        /* =========================================================
-   ORBITAL FRAGMENT v8 — mini etiquetas flotantes universales
-   Mantienen el diseño orbital, pero usan poca superficie visual
-   y siguen al planeta tanto en pantalla táctil como en escritorio.
-   ========================================================= */
-        #mobile-card,
-        #mobile-card[hidden] {
-            display: none !important;
-        }
 
         .star-tooltip,
         .star-hotspot.tooltip-left .star-tooltip {
@@ -1473,35 +1362,30 @@
         <a class="star-hotspot" href="Projects/index.html" aria-label="Explorar Proyectos">
             <span class="star-tooltip">
                 <span class="tooltip-title">Proyectos</span>
-                <span class="tooltip-description">Del concepto al prototipo: exploramos ideas y desarrollamos soluciones de ingeniería multidisciplinaria.</span>
             </span>
         </a>
 
         <a class="star-hotspot" href="/laboratorios/" aria-label="Explorar Laboratorios">
             <span class="star-tooltip">
                 <span class="tooltip-title">Laboratorios</span>
-                <span class="tooltip-description">Un espacio para experimentar, investigar y convertir preguntas científicas en nuevas posibilidades.</span>
             </span>
         </a>
 
         <a class="star-hotspot" href="/tecnologias/" aria-label="Explorar Tecnologías">
             <span class="star-tooltip">
                 <span class="tooltip-title">Tecnologías</span>
-                <span class="tooltip-description">Diseñamos e integramos hardware, software y sistemas que conectan el mundo físico con el digital.</span>
             </span>
         </a>
 
         <a class="star-hotspot" href="/documentacion/" aria-label="Explorar Documentación">
             <span class="star-tooltip">
                 <span class="tooltip-title">Documentación</span>
-                <span class="tooltip-description">Consulta métodos, guías y recursos técnicos que acompañan nuestros procesos de diseño y desarrollo.</span>
             </span>
         </a>
 
         <a class="star-hotspot" href="Contact/index.html" aria-label="Explorar Contacto">
             <span class="star-tooltip">
                 <span class="tooltip-title">Contacto</span>
-                <span class="tooltip-description">Comparte tu idea, consulta nuestros servicios o propón una colaboración. Construyamos algo juntos.</span>
             </span>
         </a>
     </nav>
@@ -1517,7 +1401,7 @@
             const FIXED_MASS = 0.68;
             const FIXED_DISK_EMISSION = 64.0;
             const IS_TOUCH_DEVICE = window.matchMedia("(pointer: coarse), (hover: none)").matches;
-            const TRACE_STEPS = IS_TOUCH_DEVICE ? 104 : 176;
+            const TRACE_STEPS = 232;
             const MAX_NAV_STARS = 32;
             const FIXED_SPIN = 1.0;
 
@@ -1536,7 +1420,7 @@
 
             const controls = {
                 stars: { checked: true },
-                particles: { checked: !IS_TOUCH_DEVICE },
+                particles: { checked: true },
                 grid: { checked: false }
             };
 
@@ -1568,12 +1452,8 @@
             const activePointers = new Map();
             let lastPinchDistance = 0;
 
-            const deviceScale = IS_TOUCH_DEVICE
-                ? Math.min(window.devicePixelRatio || 1, 0.68)
-                : Math.min(window.devicePixelRatio || 1, 1);
-            let resolutionScale = IS_TOUCH_DEVICE
-                ? Math.min(deviceScale, 0.62)
-                : deviceScale;
+            const deviceScale = Math.min(window.devicePixelRatio || 1, 1);
+            let resolutionScale = deviceScale;
 
             function clamp(v, min, max) {
                 return Math.max(min, Math.min(max, v));
@@ -1775,30 +1655,6 @@
                 element.dataset.star = String(index);
                 element.style.setProperty("--star-color", rgbToHex(color));
 
-                const indexNode = element.querySelector(".tooltip-index");
-
-                if (indexNode) {
-                    if (!indexNode.dataset.originalText) {
-                        indexNode.dataset.originalText = indexNode.textContent.trim();
-                    }
-
-                    const oldText = indexNode.dataset.originalText;
-                    const suffix = oldText.includes("/")
-                        ? oldText.slice(oldText.indexOf("/")).trim()
-                        : "/ EXPLORAR";
-
-                    indexNode.textContent =
-                        String(index + 1).padStart(2, "0") + " " + suffix;
-                }
-
-                const destination = element.querySelector(
-                    ".tooltip-destination > span:first-child"
-                );
-
-                if (destination) {
-                    destination.textContent = url;
-                }
-
                 if (!element.getAttribute("aria-label")) {
                     element.setAttribute("aria-label", "Explorar " + title);
                 }
@@ -1872,7 +1728,7 @@ uniform float uNavRadii[${MAX_NAV_STARS}];
 
 #define PI 3.141592653589793
 #define MAX_TRACE_STEPS 232
-#define PARTICLE_COUNT 12
+#define PARTICLE_COUNT 18
 #define MAX_NAV ${MAX_NAV_STARS}
 
 float hash21(vec2 p) {
@@ -2411,7 +2267,7 @@ void main() {
                 element.style.pointerEvents = "none";
                 element.style.left = "-1000px";
                 element.style.top = "-1000px";
-                element.classList.remove("visible", "tooltip-open");
+                element.classList.remove("visible");
             }
 
             function rebuildPlanets() {
@@ -2500,7 +2356,7 @@ void main() {
             window.addEventListener("resize", resize, { passive: true });
 
             function adaptResolution(fps) {
-                if (fps < (IS_TOUCH_DEVICE ? 48 : 38)) {
+                if (fps < 38) {
                     lowFPSWindows++;
                     highFPSWindows = 0;
                 } else if (fps > 55) {
@@ -2516,14 +2372,14 @@ void main() {
                 if (lowFPSWindows >= 2) {
                     nextScale = Math.max(
                         MIN_RENDER_SCALE,
-                        resolutionScale - (IS_TOUCH_DEVICE ? 0.14 : 0.10)
+                        resolutionScale - 0.10
                     );
 
                     lowFPSWindows = 0;
                 } else if (highFPSWindows >= 3) {
                     nextScale = Math.min(
                         deviceScale,
-                        resolutionScale + (IS_TOUCH_DEVICE ? 0.08 : 0.05)
+                        resolutionScale + 0.05
                     );
 
                     highFPSWindows = 0;
